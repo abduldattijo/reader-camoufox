@@ -129,11 +129,13 @@ tracked = sum(1 for r in rows if any(("/g/collect" in t or "/__l5e/trackevents" 
 countries = Counter(r.get("country", "?") for r in rows)
 sources = Counter(r.get("traffic", "?") for r in rows)
 pools = Counter(r.get("proxyPool", "residential") for r in rows)
+ret_count = sum(1 for r in rows if r.get("returning"))
 
 print(f"Summary: {len(reached)}/{expected} reached page | {len(ok)} full reads | {len(bounced)} bounced early | {tracked}/{expected} fired analytics beacons")
 print(f"Countries: " + ", ".join(f"{k}={v}" for k, v in countries.most_common()))
 print(f"Traffic:   " + ", ".join(f"{k}={v}" for k, v in sources.most_common()))
 print(f"Pools:     " + ", ".join(f"{k}={v}" for k, v in pools.most_common()))
+print(f"Returning: {ret_count}/{len(rows)} returning-visitor profiles")
 for r in rows:
     b_tag = " [bounced]" if r.get("bounced") else ""
     print(f"  reader {r['reader']} ({r.get('country')}/{r.get('traffic')}): status={r['status']}{b_tag} | "

@@ -125,6 +125,12 @@ jobs:
         with:
           path: ~/.cache/camoufox
           key: camoufox-binary-${{ runner.os }}-v1
+      - uses: actions/cache@v4
+        with:
+          path: .profiles
+          key: camoufox-profiles-v1-${{ github.run_id }}-${{ github.job }}
+          restore-keys: |
+            camoufox-profiles-v1-
       - run: for a in 1 2 3 4 5; do test -f ~/.cache/camoufox/version.json && break; npx camoufox-js fetch && break; rm -rf ~/.cache/camoufox; sleep 15; done
       - name: Run Wave 1
         run: |
@@ -151,6 +157,12 @@ jobs:
         with:
           path: ~/.cache/camoufox
           key: camoufox-binary-${{ runner.os }}-v1
+      - uses: actions/cache@v4
+        with:
+          path: .profiles
+          key: camoufox-profiles-v1-${{ github.run_id }}-${{ github.job }}
+          restore-keys: |
+            camoufox-profiles-v1-
       - run: for a in 1 2 3 4 5; do test -f ~/.cache/camoufox/version.json && break; npx camoufox-js fetch && break; rm -rf ~/.cache/camoufox; sleep 15; done
       - name: Run Wave 2
         run: |
@@ -177,6 +189,12 @@ jobs:
         with:
           path: ~/.cache/camoufox
           key: camoufox-binary-${{ runner.os }}-v1
+      - uses: actions/cache@v4
+        with:
+          path: .profiles
+          key: camoufox-profiles-v1-${{ github.run_id }}-${{ github.job }}
+          restore-keys: |
+            camoufox-profiles-v1-
       - run: for a in 1 2 3 4 5; do test -f ~/.cache/camoufox/version.json && break; npx camoufox-js fetch && break; rm -rf ~/.cache/camoufox; sleep 15; done
       - name: Run Wave 3
         run: |
@@ -204,6 +222,12 @@ jobs:
         with:
           path: ~/.cache/camoufox
           key: camoufox-binary-${{ runner.os }}-v1
+      - uses: actions/cache@v4
+        with:
+          path: .profiles
+          key: camoufox-profiles-v1-${{ github.run_id }}-${{ github.job }}
+          restore-keys: |
+            camoufox-profiles-v1-
       - run: for a in 1 2 3 4 5; do test -f ~/.cache/camoufox/version.json && break; npx camoufox-js fetch && break; rm -rf ~/.cache/camoufox; sleep 15; done
       - name: Run Wave 4
         run: |
@@ -230,6 +254,12 @@ jobs:
         with:
           path: ~/.cache/camoufox
           key: camoufox-binary-${{ runner.os }}-v1
+      - uses: actions/cache@v4
+        with:
+          path: .profiles
+          key: camoufox-profiles-v1-${{ github.run_id }}-${{ github.job }}
+          restore-keys: |
+            camoufox-profiles-v1-
       - run: for a in 1 2 3 4 5; do test -f ~/.cache/camoufox/version.json && break; npx camoufox-js fetch && break; rm -rf ~/.cache/camoufox; sleep 15; done
       - name: Run Wave 5
         run: |
@@ -256,6 +286,12 @@ jobs:
         with:
           path: ~/.cache/camoufox
           key: camoufox-binary-${{ runner.os }}-v1
+      - uses: actions/cache@v4
+        with:
+          path: .profiles
+          key: camoufox-profiles-v1-${{ github.run_id }}-${{ github.job }}
+          restore-keys: |
+            camoufox-profiles-v1-
       - run: for a in 1 2 3 4 5; do test -f ~/.cache/camoufox/version.json && break; npx camoufox-js fetch && break; rm -rf ~/.cache/camoufox; sleep 15; done
       - name: Run Wave 6 (with automatic catch-up for any skipped waves)
         run: |
