@@ -80,8 +80,8 @@ function pickWeighted(items) {
 }
 
 const TRAFFIC_PRESETS = {
-  mix: 'direct:43,internal:26,chatgpt:6,perplexity:4,gemini:4,brave:4,ddg:3,teams:2,linkedin:3,twitter:1,reddit:1,hn:1,realgoogle:2',
-  all: 'direct:38,internal:26,chatgpt:6,perplexity:4,gemini:4,brave:4,ddg:3,teams:2,linkedin:4,twitter:2,reddit:2,hn:2,facebook:1,realgoogle:2',
+  mix: 'direct:40,internal:26,chatgpt:5,perplexity:3,gemini:3,gmail:4,brave:4,ddg:3,teams:2,inoreader:2,notebooklm:1,linkedin:2,twitter:1,reddit:1,hn:1,realgoogle:2',
+  all: 'direct:35,internal:26,chatgpt:5,perplexity:3,gemini:3,gmail:4,brave:4,ddg:3,teams:2,inoreader:2,notebooklm:1,linkedin:3,twitter:2,reddit:2,hn:2,facebook:1,realgoogle:2',
 };
 
 const COUNTRY_PRESETS = {
@@ -698,6 +698,12 @@ function buildRefererForSource(source, targetUrl) {
       return `https://duckduckgo.com/?q=${query}`;
     case 'teams':
       return 'https://statics.teams.cdn.office.net/';
+    case 'gmail':
+      return 'https://mail.google.com/';
+    case 'inoreader':
+      return 'https://www.inoreader.com/';
+    case 'notebooklm':
+      return 'https://notebooklm.google.com/';
     case 'direct':
     default:
       return undefined;
