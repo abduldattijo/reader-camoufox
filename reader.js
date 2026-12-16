@@ -80,8 +80,8 @@ function pickWeighted(items) {
 }
 
 const TRAFFIC_PRESETS = {
-  mix: 'direct:38,internal:26,chatgpt:5,gmail:4,brave:4,perplexity:3,gemini:3,ddg:3,teams:2,inoreader:2,notebooklm:1,ecosia:1,kagi:1,presearch:1,linkedin:2,twitter:1,reddit:1,realgoogle:2',
-  all: 'direct:33,internal:26,chatgpt:5,gmail:4,brave:4,perplexity:3,gemini:3,ddg:3,teams:2,inoreader:2,notebooklm:1,ecosia:1,kagi:1,presearch:1,linkedin:3,twitter:2,reddit:2,hn:1,facebook:1,realgoogle:2',
+  mix: 'direct:36,internal:25,chatgpt:4,gmail:4,brave:3,perplexity:3,gemini:3,ddg:2,teams:2,inoreader:2,notebooklm:1,ecosia:1,kagi:1,presearch:1,claude:1,grok:1,phind:1,qwant:1,startpage:1,feedly:1,slack:1,linkedin:2,twitter:1,realgoogle:2',
+  all: 'direct:32,internal:25,chatgpt:4,gmail:4,brave:3,perplexity:3,gemini:3,ddg:2,teams:2,inoreader:2,notebooklm:1,ecosia:1,kagi:1,presearch:1,claude:1,grok:1,phind:1,qwant:1,startpage:1,feedly:1,slack:1,linkedin:2,twitter:2,reddit:1,hn:1,facebook:1,realgoogle:2',
 };
 
 const COUNTRY_PRESETS = {
@@ -710,6 +710,20 @@ function buildRefererForSource(source, targetUrl) {
       return `https://kagi.com/search?q=${query}`;
     case 'presearch':
       return `https://presearch.com/search?q=${query}`;
+    case 'claude':
+      return 'https://claude.ai/';
+    case 'grok':
+      return 'https://grok.com/';
+    case 'phind':
+      return `https://www.phind.com/search?q=${query}`;
+    case 'qwant':
+      return `https://www.qwant.com/?q=${query}`;
+    case 'startpage':
+      return `https://www.startpage.com/sp/search?query=${query}`;
+    case 'feedly':
+      return 'https://feedly.com/';
+    case 'slack':
+      return 'https://app.slack.com/';
     case 'direct':
     default:
       return undefined;
