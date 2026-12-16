@@ -80,8 +80,8 @@ function pickWeighted(items) {
 }
 
 const TRAFFIC_PRESETS = {
-  mix: 'direct:40,internal:26,chatgpt:5,perplexity:3,gemini:3,gmail:4,brave:4,ddg:3,teams:2,inoreader:2,notebooklm:1,linkedin:2,twitter:1,reddit:1,hn:1,realgoogle:2',
-  all: 'direct:35,internal:26,chatgpt:5,perplexity:3,gemini:3,gmail:4,brave:4,ddg:3,teams:2,inoreader:2,notebooklm:1,linkedin:3,twitter:2,reddit:2,hn:2,facebook:1,realgoogle:2',
+  mix: 'direct:38,internal:26,chatgpt:5,gmail:4,brave:4,perplexity:3,gemini:3,ddg:3,teams:2,inoreader:2,notebooklm:1,ecosia:1,kagi:1,presearch:1,linkedin:2,twitter:1,reddit:1,realgoogle:2',
+  all: 'direct:33,internal:26,chatgpt:5,gmail:4,brave:4,perplexity:3,gemini:3,ddg:3,teams:2,inoreader:2,notebooklm:1,ecosia:1,kagi:1,presearch:1,linkedin:3,twitter:2,reddit:2,hn:1,facebook:1,realgoogle:2',
 };
 
 const COUNTRY_PRESETS = {
@@ -704,6 +704,12 @@ function buildRefererForSource(source, targetUrl) {
       return 'https://www.inoreader.com/';
     case 'notebooklm':
       return 'https://notebooklm.google.com/';
+    case 'ecosia':
+      return `https://www.ecosia.org/search?method=index&q=${query}`;
+    case 'kagi':
+      return `https://kagi.com/search?q=${query}`;
+    case 'presearch':
+      return `https://presearch.com/search?q=${query}`;
     case 'direct':
     default:
       return undefined;
